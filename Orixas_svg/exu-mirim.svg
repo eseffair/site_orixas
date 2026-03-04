@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.1"
+   viewBox="0 0 512 512"
+   width="512"
+   height="512"
+   id="svg6"
+   sodipodi:docname="exu.svg"
+   inkscape:version="1.4.2 (ebf0e94, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs6" />
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.5800781"
+     inkscape:cx="255.68356"
+     inkscape:cy="331.94561"
+     inkscape:window-width="1920"
+     inkscape:window-height="1020"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g6" />
+  <title
+     id="title1">Novo Tridente Sólido Rotacionado</title>
+  <desc
+     id="desc1">Silhueta preta sólida de um tridente montado com várias formas, rotacionada em -45 graus.</desc>
+  <g
+     transform="rotate(-45, 256, 256)"
+     fill="black"
+     id="g6">
+    <path
+       d="M365.236,260.776l-37.35-37.351l87.562-87.561l13.36,13.359l26.233-91.818l-91.818,26.234l41.155,41.155l-98.628,98.629              l59.486,59.487l66.953-66.953l-11.069-11.069L365.236,260.776z M393.102,91.381l39.15-11.185l-11.185,39.15L393.102,91.381z"
+       id="path1" />
+    <path
+       d="M364.634,108.948l-75.61,75.612l-38.246-38.247l67.835-67.835l13.788,13.788l26.233-91.817l-91.818,26.233l40.729,40.729              l-78.904,78.903l60.382,60.383l86.679-86.68L364.634,108.948z M296.695,34.425l39.149-11.185l-11.185,39.149L296.695,34.425z"
+       id="path2" />
+    <path
+       d="M420.181,180.048l40.687,40.687l-92.044,92.044l-77.111-77.109L83.989,443.393l11.068,11.069l196.657-196.657              l77.111,77.11l103.112-103.111l13.829,13.829L512,153.814L420.181,180.048z M478.023,215.753L450.06,187.79l39.149-11.187              L478.023,215.753z"
+       id="path3" />
+    <polygon
+       points="37.966,489.415 22.136,473.584 167.684,328.037 156.616,316.967 0,473.584 37.966,511.551 77.124,472.394               66.057,461.325"
+       id="polygon3" />
+    <path
+       id="polygon4"
+       d="m 278.866,62.634 -11.067,-11.07 -91.162,91.163 44.745,44.746 -27.52995,-30.64684 37.0238,43.29099 1.57415,-1.57615 21.297,21.296 -79.198,79.197 11.067,11.069 90.267,-90.266 -77.111,-77.11 z"
+       sodipodi:nodetypes="ccccccccccccc" />
+  </g>
+</svg>

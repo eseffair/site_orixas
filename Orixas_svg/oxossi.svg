@@ -1,0 +1,19 @@
+<svg width="160" height="160" viewBox="50 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <g transform="rotate(-45, 60, 11)">
+    
+    <g>
+      <path d="M 50 30 Q 150 110 50 190" 
+            fill="none" stroke="black" stroke-width="4" stroke-linecap="round" />
+      <line x1="50" y1="30" x2="50" y2="190" 
+            stroke="black" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <g fill="black">
+      <rect x="1" y="106" width="129" height="8" rx="2" />
+      <polygon points="150,110 130,90 130,130" />
+      <path d="M 40 106 L 30 85 L 5 85 L 10 106 Z" />
+      <path d="M 40 114 L 30 135 L 5 135 L 10 114 Z" />
+    </g>
+    
+  </g>
+</svg>

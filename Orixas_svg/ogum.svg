@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="56"
+   height="56"
+   viewBox="0 0 14.816666 14.816667"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (ebf0e940d0, 2025-05-08)"
+   sodipodi:docname="ogum1.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.8471661"
+     inkscape:cx="74.284391"
+     inkscape:cy="67.611089"
+     inkscape:window-width="1920"
+     inkscape:window-height="1008"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Camada 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g1"
+       transform="matrix(0.31592526,0,0,0.31592526,3.7449982,4.6243596)">
+      <g
+         id="g28-2"
+         transform="matrix(5.5749418e-4,-0.26458274,0.26458274,5.5749418e-4,-200.3815,245.62586)"
+         inkscape:transform-center-x="32.968833"
+         inkscape:transform-center-y="6.5939333">
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 819.1625,857.75142 22.86248,-17.75559 3.81621,3.12046 -19.74224,25.06018 z"
+           id="path26-0"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 824.45968,832.49149 9.6982,-9.64906 6.16066,15.9389 -1.46272,2.13637 z"
+           id="path27-2"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 843.7224,848.77194 5.07918,15.42915 10.40296,-10.27401 -14.35624,-9.09106 z"
+           id="path28-3"
+           sodipodi:nodetypes="ccccc" />
+      </g>
+      <path
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.42875;stroke-dasharray:none"
+         d="M 30.348245,-11.589622 17.544589,-2.5725106 0.05719235,21.392124 1.4755019,22.273311 24.008045,1.5599661 Z"
+         id="path21-6"
+         sodipodi:nodetypes="cccccc" />
+      <path
+         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1.42875;stroke-dasharray:none"
+         d="M -7.083372,-11.482465 0.20062562,2.3806242 21.700162,22.822806 22.757516,21.530486 5.134946,-3.4935676 Z"
+         id="path21" />
+      <g
+         id="g28"
+         transform="matrix(0.26458333,0,0,0.26458333,-239.70133,-213.02594)">
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 882.96022,909.15819 21.75764,-19.09344 3.9963,2.88622 -18.20537,26.19796 z"
+           id="path26"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 886.73451,883.62627 9.10268,-10.21277 7.10453,15.54117 -1.3321,2.22017 z"
+           id="path27"
+           sodipodi:nodetypes="ccccc" />
+        <path
+           style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:5.4;stroke-dasharray:none"
+           d="m 906.93802,898.7234 5.99445,15.09713 9.76873,-10.87881 -14.87511,-8.21462 z"
+           id="path28"
+           sodipodi:nodetypes="ccccc" />
+      </g>
+      <circle
+         style="fill:#ececec;fill-opacity:1;stroke:#000000;stroke-width:1.05833;stroke-dasharray:none"
+         id="path29"
+         cx="-0.38679022"
+         cy="23.175261"
+         r="2.2321925" />
+      <use
+         x="0"
+         y="0"
+         xlink:href="#path29"
+         id="use29"
+         transform="translate(23.849208,0.11748426)" />
+    </g>
+  </g>
+</svg>

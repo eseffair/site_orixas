@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandalas – Guia dos Orixás</title>
+    <meta name="description" content="Visualização interativa da Mandala dos 7 Tronos da Umbanda e seus Orixás.">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-deep: #0a0a1a;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-glass: rgba(255, 255, 255, 0.07);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #e8e8f0;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent-gold: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-deep);
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== BACKGROUND ===== */
+        .bg-stars {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-stars::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(1.5px 1.5px at 10% 20%, rgba(255, 255, 255, 0.7) 50%, transparent 50%),
+                radial-gradient(1px 1px at 25% 50%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+                radial-gradient(1.5px 1.5px at 40% 15%, rgba(255, 255, 255, 0.6) 50%, transparent 50%),
+                radial-gradient(1px 1px at 55% 65%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+                radial-gradient(2px 2px at 70% 30%, rgba(255, 255, 255, 0.8) 50%, transparent 50%),
+                radial-gradient(1px 1px at 85% 75%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
+                radial-gradient(1.5px 1.5px at 15% 80%, rgba(255, 255, 255, 0.6) 50%, transparent 50%),
+                radial-gradient(1px 1px at 60% 90%, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+                radial-gradient(2px 2px at 90% 10%, rgba(255, 255, 255, 0.7) 50%, transparent 50%),
+                radial-gradient(1px 1px at 35% 40%, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+            animation: twinkle 8s ease-in-out infinite alternate;
+        }
+
+        .bg-stars::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 600px 400px at 20% 30%, rgba(99, 102, 241, 0.08), transparent),
+                radial-gradient(ellipse 500px 500px at 80% 70%, rgba(167, 139, 250, 0.06), transparent),
+                radial-gradient(ellipse 800px 300px at 50% 90%, rgba(245, 158, 11, 0.04), transparent);
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== NAV ===== */
+        .site-nav {
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            color: var(--text-primary);
+            font-size: 1.875rem;
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.25s;
+            border: 1px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-glass);
+            border-color: var(--border-glass);
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner {
+                flex-direction: column;
+                gap: 0.75rem;
+                padding: 1rem 0.5rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .nav-link.active {
+            color: var(--accent-gold);
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        /* ===== MAIN ===== */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+        }
+
+        /* ===== LOADING ===== */
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 0;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.25rem;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            animation: pulse-slow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-slow {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* ===== SVG MANDALA ===== */
+        .mandala-svg-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mandala-svg-wrapper svg {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+        }
+
+        .trono-group {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .trono-group:hover .trono-circle-bg {
+            filter: brightness(1.3);
+        }
+
+        .orixa-group {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .orixa-group:hover .orixa-circle-bg {
+            filter: brightness(1.25) drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+
+        #mandalaSvg text {
+            stroke: #000;
+            stroke-width: 3px;
+            paint-order: stroke fill;
+        }
+
+        /* ===== DETAIL PANEL ===== */
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 440px;
+            height: 100vh;
+            background: rgba(15, 15, 30, 0.97);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-left: 1px solid var(--border-glass);
+            z-index: 50;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .detail-panel.open {
+            transform: translateX(0);
+        }
+
+        .detail-panel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 45;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .detail-panel-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .detail-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-glass);
+            flex-shrink: 0;
+        }
+
+        .detail-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-trono-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .detail-trono-subtitle {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+
+        .btn-close-panel {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .btn-close-panel:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+        }
+
+        .detail-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .detail-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .detail-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .detail-body::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+        }
+
+        .orixa-detail-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 0.875rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .orixa-detail-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .orixa-detail-header {
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .orixa-detail-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .orixa-detail-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .orixa-detail-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .orixa-detail-role {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+        }
+
+        .orixa-detail-body {
+            padding: 0 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .orixa-detail-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .orixa-detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            min-width: 80px;
+            flex-shrink: 0;
+        }
+
+        .orixa-detail-value {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 400px) {
+            .orixa-detail-row {
+                flex-direction: column;
+                gap: 0.2rem;
+            }
+
+            .orixa-detail-label {
+                min-width: auto;
+            }
+
+            .orixa-detail-icon {
+                width: 120px !important;
+                height: 120px !important;
+            }
+        }
+
+        /* ===== MANDALA MODAL ===== */
+        .mandala-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .mandala-modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mandala-modal-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            object-fit: contain;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.15));
+        }
+
+        .mandala-modal-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .mandala-modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .mandala-modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mandala-hint {
+            text-align: center;
+            margin-top: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* PDF Text Section */
+        .pdf-text-section {
+            max-width: 900px;
+            margin: 3rem auto 1rem;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+        }
+
+        .pdf-section-title {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .pdf-text-section p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .pdf-source {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .pdf-source em {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-stars"></div>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-icon">✡</span>
+                <span class="nav-logo-text">Guia dos Orixás</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Cards</a>
+                <a href="tronos.html" class="nav-link active">Mandalas</a>
+                <a href="chacras.html" class="nav-link">Chacras</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1 class="font-serif">Mandalas</h1>
+            <p>Os Sete Tronos representam as irradiações divinas. Cada Trono é regido por um par de Orixás — Passivo e
+                Ativo.</p>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingState" class="loading-state">
+            <div class="loader"></div>
+            <p class="loading-text">Consultando os oráculos...</p>
+        </div>
+
+        <!-- Content -->
+        <div id="mainContent" class="hidden">
+            <div class="mandala-svg-wrapper">
+                <svg id="mandalaSvg" viewBox="0 0 1100 1100" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <p class="mandala-hint"><em>Clique em um trono ou orixá para ver detalhes</em></p>
+
+            <!-- Texto extraído do PDF -->
+            <section class="pdf-text-section">
+                <h2 class="pdf-section-title font-serif">As Mandalas e o Magnetismo</h2>
+
+                <p>As mandalas são símbolos sagrados riscados no solo ou em objetos e visam criar todo um pólo
+                    magnético, cuja vibração afiniza-se imediatamente com o símbolo identificador de uma divindade, de
+                    um campo eletromagnético ou de um ponto de forças! Toda divindade possui seu símbolo identificador
+                    que a distingue de todas as outras, porque seu mistério vibra numa faixa ou nível só seu que
+                    constitui seu campo de ação e atuação!</p>
+
+                <p>Muitos símbolos são parecidos, mas pequenos sinais criam diferenciações que são fundamentais, ainda
+                    que escapem à nossa percepção humana! Aos estudiosos da simbologia, um signo dentro de um símbolo
+                    maior pode significar muito e alterar toda a sua leitura e interpretação!</p>
+
+                <p>Saibam que na raiz de toda mandala, símbolo ou signo, está o magnetismo que está dando sustentação a
+                    eles! Um átomo tem um magnetismo e cada um tem um só seu, que dá sustentação à sua estrutura atômica
+                    e o torna diferente de todos os outros átomos da tabela periódica! E o mesmo ocorre com um planeta
+                    ou estrela, pois não existe dois com o mesmo magnetismo!</p>
+
+                <p>Dentro do nosso sistema solar cada planeta que orbita em torno do sol possui seu magnetismo próprio,
+                    que o torna diferente de todos os outros! O mesmo ocorre com os elétrons de um átomo! Cada um possui
+                    seu magnetismo, e este determina sua órbita em torno do núcleo atômico, que o mantém em contínuo
+                    movimento! Esta forma dos átomos se repete em todo o universo e todos os planetas giram em torno de
+                    sóis ou estrelas, que são os núcleos dos macro-sistemas atômicos! A formação atômica é criação
+                    divina e está fundamentada no magnetismo! O magnetismo é a chave ou base fundamental de tudo o que
+                    existe! E se o entendermos como o recurso divino que ordenou a criação, então temos nele a chave de
+                    interpretação dos símbolos, dos signos, da cabala e das mandalas!</p>
+
+                <h2 class="pdf-section-title font-serif">Os Chakras e as Irradiações</h2>
+
+                <p>Os chakras do nosso corpo energético são vórtices energéticos ou pontos de emissão e captação de
+                    essências, elementos e energias, mais conhecidos como fluido universal ou "prana"! Em sânscrito,
+                    prana significa o fluido universal que permeia tudo e é absorvido pelos seres!</p>
+
+                <p>Nós temos em nosso corpo energético sete vórtices ou chakras principais e muitos outros secundários,
+                    além de milhares de micro-chakras espalhados ao redor deles! Cada um executa uma função e formam um
+                    conjunto captador e emissor de energias, que dá sustentação ao nosso espírito!</p>
+
+                <p>Mas se quisermos levar a bom termo nosso comentário, temos que nos centrar nos chakras fundamentais e
+                    a partir deles estabelecer um quadro de correspondências ou analogias, pois só assim poderão ter uma
+                    base sólida e científica que fundamentará as mandalas dos Orixás! Nós temos sete chakras principais
+                    que são:</p>
+
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; margin-bottom: 2rem;">
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/fe.svg" alt="Trono da Fé"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/fe.svg', 'Mandala da Fé', '#e0e0e0')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>1. Coronário (Coroa)</strong> — relacionado à
+                            Fé e ao fator Cristalino (Oxalá)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 1000 pétalas.</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/conhecimento.svg" alt="Trono do Conhecimento"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/conhecimento.svg', 'Mandala do Conhecimento', '#16a34a')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>2. Frontal (Testa)</strong> — relacionado ao
+                            Conhecimento e ao fator Vegetal (Oxóssi)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 2 pétalas (ou 96 pétalas).</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/lei.svg" alt="Trono da Lei"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/lei.svg', 'Mandala da Lei', '#2563eb')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>3. Laríngeo (Garganta)</strong> — relacionado
+                            à Ordenação (Lei) e ao fator Eólico (Ogum)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 16 pétalas.</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/amor.svg" alt="Trono do Amor"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/amor.svg', 'Mandala do Amor', '#ec4899')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>4. Cardíaco (Coração)</strong> — relacionado
+                            ao Amor e ao fator Mineral (Oxum)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 12 pétalas.</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/justica.svg" alt="Trono da Justiça"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/justica.svg', 'Mandala da Justiça', '#92400e')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>5. Umbilical (Umbigo)</strong> — relacionado à
+                            Justiça (Equilíbrio Celestial/Fogo) e ao fator Equilíbrio (Xangô)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 10 pétalas.</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/evolucao.svg" alt="Trono da Evolução"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/evolucao.svg', 'Mandala da Evolução', '#c026d3')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>6. Esplênico (Baço)</strong> — relacionado à
+                            Evolução e ao fator Terra (Obaluaê)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 6 pétalas.</span></p>
+                    </div>
+                    <div
+                        style="display: flex; align-items: center; gap: 1.5rem; background: var(--bg-glass); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--border-glass);">
+                        <img src="Orixas_svg/Mandalas/geracao.svg" alt="Trono da Geração"
+                            onclick="openMandalaModal('Orixas_svg/Mandalas/geracao.svg', 'Mandala da Geração', '#06b6d4')"
+                            style="width: 80px; height: 80px; flex-shrink: 0; filter: drop-shadow(0 0 8px rgba(255,255,255,0.2)); cursor: pointer; transition: transform 0.2s;"
+                            onmouseover="this.style.transform='scale(1.1)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                        <p style="margin: 0; font-size: 1.05rem;"><strong>7. Básico (Geração)</strong> — relacionado à
+                            Geração e ao fator Água (Iemanjá)<br><span
+                                style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 4px;">Mandala
+                                de 4 pétalas.</span></p>
+                    </div>
+                </div>
+
+                <p>Saibam que estes sete chakras estão em sintonia vibratória com os chakras planetários
+                    multidimensionais, com as sete vibrações divinas, com as sete irradiações energéticas, com os sete
+                    tipos ou graus de magnetismos e com os sete Tronos de Deus, que regem nossa vida e nossa evolução!
+                </p>
+
+                <p class="pdf-source">Fonte: <em>As Mandalas de Força dos Orixás</em> — Rubens Saraceni</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Detail Panel -->
+    <div id="detailOverlay" class="detail-panel-overlay" onclick="closeDetailPanel()"></div>
+    <div id="detailPanel" class="detail-panel">
+        <div class="detail-header">
+            <div class="detail-header-top">
+                <div>
+                    <h2 id="detailTronoTitle" class="detail-trono-title font-serif"></h2>
+                    <p id="detailTronoSubtitle" class="detail-trono-subtitle"></p>
+                </div>
+                <button class="btn-close-panel" onclick="closeDetailPanel()">✕</button>
+            </div>
+        </div>
+        <div id="detailBody" class="detail-body"></div>
+    </div>
+
+    <!-- Mandala Fullscreen Modal -->
+    <div id="mandalaModal" class="mandala-modal-overlay" onclick="closeMandalaModal()">
+        <button class="mandala-modal-close" onclick="closeMandalaModal()">✕</button>
+        <img id="mandalaModalImg" class="mandala-modal-img" src="" alt="" onclick="event.stopPropagation()">
+        <div id="mandalaModalName" class="mandala-modal-name"></div>
+    </div>
+
+    <script>
+        // ===== CONFIG =====
+        const SHEET_ID = '2PACX-1vTeNnz3atb2pnHHu08BD62MynmSqrQdwTK6lUQ_5fq3WiI2dQXa9phb2WDku4Vq7s7mgbjNUTBrIANW';
+        const GID = '2007509391';
+        const CSV_URL = `https://docs.google.com/spreadsheets/d/e/${SHEET_ID}/pub?gid=${GID}&single=true&output=csv`;
+
+        let rawData = [];
+        let headers = [];
+
+        const TRONOS_DEF = [
+            { name: 'Fé', color: '#e0e0e0', desc: 'Pureza e Luz Divina', orixas: ['Oxalá', 'Logunã'] },
+            { name: 'Amor', color: '#ec4899', desc: 'Amor e Compaixão', orixas: ['Oxum', 'Oxumaré'] },
+            { name: 'Conhecimento', color: '#16a34a', desc: 'Sabedoria e Expansão', orixas: ['Oxóssi', 'Obá'] },
+            { name: 'Justiça', color: '#92400e', desc: 'Equilíbrio e Ordem', orixas: ['Xangô', 'Egunitá'] },
+            { name: 'Lei', color: '#2563eb', desc: 'Lei e Organização', orixas: ['Ogum', 'Iansã'] },
+            { name: 'Evolução', color: '#c026d3', desc: 'Transformação e Evolução', orixas: ['Obaluaiê', 'Nanã Buruquê'] },
+            { name: 'Geração', color: '#06b6d4', desc: 'Vida e Criação', orixas: ['Iemanjá', 'Omolu'] },
+        ];
+
+        const ORIXA_COLORS = {
+            'Oxalá': '#d1d5db', 'Logunã': '#9ca3af',
+            'Oxum': '#ec4899', 'Oxumaré': '#67e8f9',
+            'Oxóssi': '#16a34a', 'Obá': '#c026d3',
+            'Xangô': '#92400e', 'Egunitá': '#f97316',
+            'Ogum': '#1e3a8a', 'Iansã': '#eab308',
+            'Obaluaiê': '#7c3aed', 'Nanã Buruquê': '#a855f7',
+            'Iemanjá': '#22d3ee', 'Omolu': '#6b21a8',
+        };
+
+        const colorMap = {
+            'azul celeste': '#7dd3fc', 'azul bebe': '#bae6fd', 'azul claro': '#60a5fa',
+            'azul escuro': '#1e3a8a', 'azul': '#2563eb', 'branco': '#F8FAFC',
+            'preto': '#334155', 'vermelho': '#dc2626', 'verde': '#16a34a',
+            'amarelo': '#eab308', 'dourado': '#D4AF37', 'roxo': '#9333ea',
+            'violeta': '#7c3aed', 'lilas': '#c084fc', 'magenta': '#d946ef',
+            'rosa': '#ec4899', 'marrom': '#854d0e', 'laranja': '#f97316',
+            'prata': '#94a3b8',
+        };
+
+        const SLUG_OVERRIDES = { 'Nanã Buruquê': 'nana-buruque' };
+
+        const ORIXA_PDF_TEXTS = {
+            'Oxalá': 'Oxalá — Divindade de Umbanda é o Trono Masculino da Fé, irradia a fé o tempo todo de forma passiva, não forçando ninguém a vivenciá-la, universal, sustenta a todos que têm fé. Fator magnetizador e congregador estão na base da criação, sem Fé não existem os outros atributos dos demais tronos e sem magnetismo nada existiria em nosso planeta. Este é o trono principal, regente de nosso planeta. As Divindades que representam esse trono costumam estar no topo do panteão ou serem identificadas com o Sol que a tudo sustém. Elemento cristalino representa a pureza, está em todos os lugares, religiosamente goza de posição de destaque, pois sem fé não há religião. Sua cor é o branco, que têm em si todas as cores. Tem como símbolo a pomba branca da paz e podemos ainda simbolizá-lo com a cruz da fé ou a estrela de cinco pontas, que desperta a magia da fé no ser humano. Seu ponto de força na natureza é qualquer lugar onde se possa sentir a paz do trono da fé, dando preferência muitas vezes a mirantes, campos abertos e bosques.',
+            'Logunã': 'Oyá-Tempo — Divindade de Umbanda, é o Trono Feminino da Fé, absorve a fé em desequilíbrio, de forma ativa, reconduzindo o ser a caminho de seu equilíbrio. Cósmica, pune quem dá mau uso ou se aproveita desta qualidade divina com más intenções. Fator cristalizador e temporal é o próprio espaço-tempo onde tudo se manifesta. Lembrando que nossa relação de espaço-tempo depende totalmente da movimentação dos astros no espaço, da onde vêm conceitos como dia e noite juntamente com nosso senso cronológico. Dizemos que é uma divindade atemporal, pois é em si o próprio tempo não estando sujeita a ele, mas regendo seu sincronismo. Elemento cristalino. Religiosamente goza de posição de destaque, pois rege a própria religiosidade no ser.',
+            'Oxum': 'Oxum — Divindade de Umbanda, é o Trono Feminino do Amor. Irradia o amor o tempo todo de forma passiva, sustentando a todos que o buscam. Seu fator é agregador e conceptivo, trazendo energia e magnetismo que une desde átomos até pessoas. Elemento mineral, rios e cachoeiras são seu ponto de força. Pode ser simbolizada ainda por um coração, a ela são feitos os pedidos para o amor em todos os sentidos.',
+            'Oxumaré': 'Oxumaré — Divindade da Umbanda, é o Trono Masculino do Amor, absorve o amor em desequilíbrio de forma ativa reconduzindo o ser ao caminho do equilíbrio. Cósmico, pune quem dá mau uso ou se aproveita dessa qualidade divina com más intenções. Fator renovador, atua “reciclando”, renovando, a vida do ser. Divindade da alegria, nos ajuda também a sermos mais crianças, puros. Elemento cristalino-mineral muito presente nas cachoeiras. Sua cor é o colorido do arco-íris. Faz par com Oxum, nesta linha do amor, onde numa cachoeira quando vemos suas águas caírem em queda, na luz do Sol, Oxumaré se faz presente no arco-íris que se forma do vapor d‘água, subindo até a cabeceira da cachoeira.',
+            'Oxóssi': 'Oxossi — Divindade da Umbanda, é o Trono Masculino do Conhecimento, irradia o conhecimento o tempo todo de forma passiva não forçando ninguém a vivenciá-lo, mas sustentando todos que buscam o conhecimento. Fator expansor que ajuda a expandir em todos os sentidos. Divindade masculina vegetal, é o grande caçador, aquele que vai buscar e trás o conhecimento, o grande comunicador, a divindade da expansão. Mais do que um ponto de força, as matas são seu lar. Muitos são seus símbolos como o próprio vegetal e o “arco e flecha”. É evocado para a utilização do elemento vegetal e para a utilização do conhecimento bem como a comunicação.',
+            'Obá': 'Obá — Divindade de Umbanda, é o Trono Feminino do Conhecimento, absorve o conhecimento em desequilíbrio de forma ativa reconduzindo o ser ao equilíbrio. Cósmica, pune quem dá mau uso ou se aproveita dessa qualidade divina com más intenções. Fator concentrador, ajuda aqueles que não têm um foco na vida tirando a dispersão ou a confusão mental. Tem como elemento a terra úmida e fértil que dá sustentação ao vegetal, chegando a formar um par terra-vegetal com Oxossi, enquanto ele é a expansão do conhecimento, ela é o que dá a concentração e a base. Ajuda a manter firmes os objetivos, o raciocínio e a determinação.',
+            'Xangô': 'Xangô — Divindade de Umbanda, manifestação do Trono Masculino da Justiça, irradia Justiça o tempo todo, de forma passiva não forçando ninguém a vivenciá-la, mas sustentando a todos que a buscam. Elemento fogo, presente nas montanhas e pedreiras. Senhor dos Trovões, Xangô é ainda simbolizado por uma balança (o equilíbrio da justiça) e o machado de dois cortes. Dentro ainda do simbolismo, podemos citar para Xangô a estrela de seis pontas, formada por dois triângulos, um que aponta ao alto e outro que aponta para baixo, simbolizando o equilíbrio do universo onde “o que está acima é como o que está abaixo”.',
+            'Egunitá': 'Egunitá — Divindade de Umbanda, é o Trono Feminino da Justiça, absorve o desequilíbrio na Justiça de forma ativa, reconduzindo o ser ao equilíbrio; cósmica, pune quem dá mau uso ou se aproveita dessa qualidade divina com más intenções. Fator purificador e energizador, divindade da purificação através do fogo. Também portadora de grande energia a transmite a quem dela precise. Elemento fogo que absorve o ar. Assim como Iansã, ora faz par com Ogum (Lei) ora faz par com Xangô (Justiça). Também inflexível é implacável contra as injustiças e negativismos humanos. Mostrando-se assim grande protetora daqueles que a merecem. É Senhora da espada flamejante e tão racional quanto Xangô. Ponto de força, caminhos e pedreiras.',
+            'Ogum': 'Ogum — Divindade de Umbanda, é o Trono Masculino da Lei, irradia a Lei o tempo todo de forma passiva não forçando ninguém a vivenciá-la, mas sustentando a todos que buscam a Lei. Fator ordenador, Ogum é a Lei de Deus em ação, na vida das pessoas, aquele que absorve a força de Ogum consegue enxergar tudo de um ponto de vista ordenador, assim é que os caminhos se abrem, pois o sujeito passa enxergar seus pontos falhos e essa postura transmite confiança ao próximo. Elemento ar (que controla o fogo), presente nos caminhos. Ogum é quem abre os caminhos e vence as demandas. Vemos em seu simbolismo a espada e o elemento ferro. Ogum mexe muito com o emocional, é uma natureza impulsiva.',
+            'Iansã': 'Iansã — Divindade de Umbanda, é o Trono Feminino da Lei, absorve o desequilíbrio na lei de forma ativa, reconduzindo o ser ao equilíbrio; cósmica, pune quem dá mau uso ou se aproveita dessa qualidade divina com más intenções. Fator direcionador, ajuda a encaminhar as pessoas, mostrando-lhes o caminho certo a seguir. A mais guerreira de todos Orixás Femininos, atuando no sentido da Justiça junto de com Xangô, e na Lei com Ogum. Seu elemento é o ar que movimenta e sustenta o fogo, uma vez que Iansã é movimento o tempo todo.',
+            'Obaluaiê': 'Obaluayê — Divindade de Umbanda, é o Trono Masculino da Evolução, irradia Evolução o tempo todo de forma passiva, não forçando ninguém a vivenciá-la, mas sustentando a todos que buscam evoluir. Fator transmutador. Orixá Masculino que junto a Omolu reina no Cemitério, por ser o Senhor das Almas. Também muito evocado como Orixá da cura, já que é senhor das transformações e das passagens, tem facilidade de levar do estado doentio ao estado saudável. Elemento terra, presente no Mar e cemitério. É considerado um Orixá velho, ancião, coberto de palha da costa.',
+            'Nanã Buruquê': 'Nanã Buruquê — Divindade de Umbanda, é o Trono Feminino da Evolução, absorve o que impede o ser de evoluir de forma natural. Cósmica, pune quem dá mau uso ou se aproveita dessa qualidade divina com más intenções. Fator decantador, ajuda a decantar nossos males e tudo o mais que atrasa nossa caminhada. Aparece como uma velha senhora, arquétipo da avó paciente e sábia. Elemento água. Ponto de força nos lagos.',
+            'Iemanjá': 'Iemanjá — Divindade de Umbanda, é o Trono Feminino da Geração, irradia geração o tempo todo de forma passiva não forçando ninguém a gerar ou criar, mas sustentando a todos que buscam “dar vida” e criar. Fator gerador ou “criacionista”. Elemento água, presente no Mar. É a senhora da geração da criatividade. Podemos dizer que uma de suas qualidades mais marcante é a de mãe. Nas divindades gregas, Tétis forma com Oceano um casal das águas primordiais, simbolizando a Primeira das Mães do Mar.',
+            'Omolu': 'Omolu — Divindade de Umbanda, é o Trono Masculino da Geração, absorve a geração desequilibrada de forma ativa, paralisando o ser propenso a criar em desequilíbrio; cósmico, pune quem dá mau uso ou se aproveita dessa qualidade divina invertendo seu valor e levando a morte no lugar do nascimento da geração. Fator paralizador, ajuda a cessar ações negativas. Elemento terra que estabiliza, presente nos cemitérios e no mar. Sua cor é o roxo ou as três juntas: branco, vermelho e preto. Orixá Masculino que reina no Cemitério junto com Obaluayê. Senhor da Morte.'
+        };
+
+        // Mapeamento de nomes que diferem entre a interface e a planilha
+        const DATA_NAME_OVERRIDES = {
+        };
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', init);
+
+        async function init() {
+            try {
+                const csv = await fetchCSV(CSV_URL);
+                parseData(csv);
+                buildSVGMandala();
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('mainContent').classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                document.getElementById('loadingState').innerHTML = `
+                    <p style="color: #ef4444; font-size: 1rem; text-align: center;">
+                        ⚠ Erro ao carregar dados: ${err.message}<br>
+                        <a href="javascript:location.reload()" style="color: #f59e0b; margin-top: 0.5rem; display: inline-block;">Tentar novamente</a>
+                    </p>`;
+            }
+        }
+
+        async function fetchCSV(url) {
+            try {
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const text = await resp.text();
+                if (!text.trim()) throw new Error('Planilha vazia.');
+                return text;
+            } catch (err) {
+                console.error("Erro carregando CSV:", err);
+                return ""; // Previne erro fatal na tela
+            }
+        }
+
+        function parseData(csvText) {
+            const rows = csvText.split(/\r?\n/).filter(r => r.trim());
+            if (rows.length < 2) throw new Error('Dados insuficientes.');
+            headers = parseCSVLine(rows[0]);
+            rawData = rows.slice(1).map(rowStr => {
+                const values = parseCSVLine(rowStr);
+                const obj = {};
+                headers.forEach((h, i) => {
+                    const key = h.trim();
+                    const val = values[i] ? values[i].trim().replace(/^"|"$/g, '') : 'N/A';
+                    obj[key] = val;
+                });
+                return obj;
+            }).filter(item => item[headers[0]] && item[headers[0]] !== 'N/A');
+        }
+
+        function parseCSVLine(text) {
+            const re = /(?:,|\n|^)("(?:(?:"")*|[^"]*)*"|[^",\n]*|(?:\n|$))/g;
+            const result = [];
+            let match = re.exec(text);
+            while (match) {
+                let val = match[1];
+                if (val.length > 0 && val[0] === '"') val = val.substring(1, val.length - 1);
+                val = val.replace(/""/g, '"');
+                result.push(val);
+                match = re.exec(text);
+            }
+            if (result.length > headers.length && headers.length > 0) result.pop();
+            return result;
+        }
+
+        function findHeader(hint) {
+            return headers.find(h => h.toLowerCase().includes(hint.toLowerCase()));
+        }
+
+        function getFieldValue(item, hint) {
+            const key = findHeader(hint);
+            if (!key) return null;
+            const val = item[key];
+            if (!val || val === 'N/A' || val.trim() === '') return null;
+            return val.trim();
+        }
+
+        function generateSlug(text) {
+            if (SLUG_OVERRIDES[text]) return SLUG_OVERRIDES[text];
+            return text.toString().toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/\s+/g, '-').replace(/[^\w\-]+/g, '')
+                .replace(/--+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+        }
+
+        function findOrixaData(name) {
+            // Usa o nome override se existir (ex: Omulú → Omolu)
+            const lookupName = DATA_NAME_OVERRIDES[name] || name;
+            const norm = lookupName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            // Prioridade 1: match exato
+            const exact = rawData.find(item => {
+                const itemName = item[headers[0]].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return itemName === norm;
+            });
+            if (exact) return exact;
+
+            // Prioridade 2: includes (fallback)
+            return rawData.find(item => {
+                const itemName = item[headers[0]].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return itemName.includes(norm) || norm.includes(itemName);
+            });
+        }
+
+        // ===== SVG =====
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        function svgEl(tag, attrs) {
+            const el = document.createElementNS(SVG_NS, tag);
+            for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+            return el;
+        }
+
+        function buildSVGMandala() {
+            const svg = document.getElementById('mandalaSvg');
+            const cx = 550, cy = 550;
+            const N = 7;
+            const innerR = 175;
+            const outerR = 400;
+            const tronoSize = 60;
+            const orixaSize = 58;
+
+            // Defs
+            const defs = svgEl('defs');
+            const glowFilter = svgEl('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' });
+            const blur = svgEl('feGaussianBlur', { in: 'SourceAlpha', stdDeviation: '6', result: 'blur' });
+            const flood = svgEl('feFlood', { 'flood-color': '#ffffff', 'flood-opacity': '0.3' });
+            const composite = svgEl('feComposite', { in2: 'blur', operator: 'in' });
+            const merge = svgEl('feMerge');
+            merge.appendChild(svgEl('feMergeNode'));
+            merge.appendChild(svgEl('feMergeNode', { in: 'SourceGraphic' }));
+            glowFilter.append(blur, flood, composite, merge);
+            defs.appendChild(glowFilter);
+
+            const centerGrad = svgEl('radialGradient', { id: 'centerGrad', cx: '50%', cy: '50%', r: '50%' });
+            centerGrad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': '#fbbf24', 'stop-opacity': '0.4' }));
+            centerGrad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': '#f59e0b', 'stop-opacity': '0.08' }));
+            defs.appendChild(centerGrad);
+            svg.appendChild(defs);
+
+            // Heptagonal star
+            const starGroup = svgEl('g', { opacity: '0.12' });
+            for (let i = 0; i < N; i++) {
+                const a1 = (2 * Math.PI * i / N) - Math.PI / 2;
+                const a2 = (2 * Math.PI * ((i + 1) % N) / N) - Math.PI / 2;
+                const tipA = (a1 + a2) / 2;
+                const tipR = outerR + 55;
+                starGroup.appendChild(svgEl('polygon', {
+                    points: `${cx + Math.cos(a1) * outerR},${cy + Math.sin(a1) * outerR} ${cx + Math.cos(tipA) * tipR},${cy + Math.sin(tipA) * tipR} ${cx + Math.cos(a2) * outerR},${cy + Math.sin(a2) * outerR}`,
+                    fill: '#94a3b8', opacity: '0.5'
+                }));
+            }
+            svg.appendChild(starGroup);
+
+            // Outer ring
+            svg.appendChild(svgEl('circle', { cx, cy, r: outerR + 5, fill: 'none', stroke: 'rgba(245,158,11,0.2)', 'stroke-width': '1.5' }));
+
+            // Inner ring
+            svg.appendChild(svgEl('circle', { cx, cy, r: innerR + 30, fill: 'none', stroke: 'rgba(255,255,255,0.06)', 'stroke-width': '1', 'stroke-dasharray': '4 4' }));
+
+            // Sector dividers
+            const sectorGroup = svgEl('g', { opacity: '0.08' });
+            for (let i = 0; i < N; i++) {
+                const midA = (2 * Math.PI * i / N) - Math.PI / 2 + (Math.PI / N);
+                sectorGroup.appendChild(svgEl('line', {
+                    x1: cx, y1: cy, x2: cx + Math.cos(midA) * (outerR + 5), y2: cy + Math.sin(midA) * (outerR + 5),
+                    stroke: '#fbbf24', 'stroke-width': '0.8'
+                }));
+            }
+            svg.appendChild(sectorGroup);
+
+            // Center
+            const centerG = svgEl('g', { style: 'cursor:pointer' });
+            centerG.appendChild(svgEl('circle', { cx, cy, r: 58, fill: 'url(#centerGrad)', stroke: 'rgba(245,158,11,0.35)', 'stroke-width': '2' }));
+            const cIcon = svgEl('text', { x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': '58', fill: '#fbbf24' });
+            cIcon.textContent = '✡';
+            centerG.appendChild(cIcon);
+            centerG.addEventListener('click', () => {
+                const title = document.getElementById('detailTronoTitle');
+                const subtitle = document.getElementById('detailTronoSubtitle');
+                const body = document.getElementById('detailBody');
+                title.innerText = 'OLORUM';
+                title.style.color = '#fbbf24';
+                subtitle.innerText = 'O Criador • Aquele que É';
+                body.innerHTML = `
+                    <div class="orixa-detail-card" style="border-radius: 0; box-shadow: none; border: 1px solid rgba(212, 175, 55, 0.3); padding: 1.5rem;">
+                        <p style="color: #D4AF37; line-height: 1.6; font-size: 1.05rem; text-align: justify; margin: 0;">
+                            Na cosmologia umbandista, Olorum é Deus Supremo, incriado e eterno.
+                            Ele não é um Orixá numérico da mandala rotacional, mas sim o Todo, a própria Divindade de onde emanam os sete tronos basilares e toda a criação.
+                            A estrela de seis pontas (Hexagrama) representa o equilíbrio perfeito entre o divino que descende e a criação que ascende.
+                        </p>
+                    </div>`;
+                showPanel();
+            });
+            svg.appendChild(centerG);
+
+            // Tronos + Orixás
+            TRONOS_DEF.forEach((trono, i) => {
+                const tA = (2 * Math.PI * i / N) - Math.PI / 2;
+                const tx = cx + Math.cos(tA) * innerR, ty = cy + Math.sin(tA) * innerR;
+                const spread = Math.PI / N * 0.55;
+                const oAngles = [tA - spread, tA + spread];
+
+                // Arrows
+                oAngles.forEach((oa, oi) => {
+                    const ox = cx + Math.cos(oa) * outerR, oy = cy + Math.sin(oa) * outerR;
+                    const aId = `arrow-${i}-${oi}`;
+                    const marker = svgEl('marker', { id: aId, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '5', markerHeight: '5', orient: 'auto-start-reverse' });
+                    marker.appendChild(svgEl('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: 'rgba(255,255,255,0.25)' }));
+                    defs.appendChild(marker);
+
+                    const dx = ox - tx, dy = oy - ty, dist = Math.sqrt(dx * dx + dy * dy);
+                    const ux = dx / dist, uy = dy / dist;
+                    svg.appendChild(svgEl('line', {
+                        x1: tx + ux * (tronoSize + 4), y1: ty + uy * (tronoSize + 4),
+                        x2: ox - ux * (orixaSize + 6), y2: oy - uy * (orixaSize + 6),
+                        stroke: 'rgba(255,255,255,0.15)', 'stroke-width': '1.2', 'marker-end': `url(#${aId})`
+                    }));
+                });
+
+                // Orixá circles
+                oAngles.forEach((oa, oi) => {
+                    const oName = trono.orixas[oi];
+                    const oColor = ORIXA_COLORS[oName] || '#94a3b8';
+                    const ox = cx + Math.cos(oa) * outerR, oy = cy + Math.sin(oa) * outerR;
+                    const slug = generateSlug(oName);
+
+                    const g = svgEl('g', { class: 'orixa-group', style: 'cursor:pointer' });
+                    g.addEventListener('click', () => openOrixaPanel(oName, trono));
+
+                    // Clip path circular para a imagem da mandala
+                    const clipId = `clip-orixa-${i}-${oi}`;
+                    const clip = svgEl('clipPath', { id: clipId });
+                    clip.appendChild(svgEl('circle', { cx: ox, cy: oy, r: orixaSize }));
+                    defs.appendChild(clip);
+
+                    g.appendChild(svgEl('circle', { cx: ox, cy: oy, r: orixaSize + 4, fill: 'none', stroke: oColor, 'stroke-width': '1', opacity: '0.3' }));
+                    g.appendChild(svgEl('circle', { cx: ox, cy: oy, r: orixaSize, fill: oColor, 'fill-opacity': '0.2', stroke: oColor, 'stroke-width': '2.5', class: 'orixa-circle-bg' }));
+                    g.appendChild(svgEl('image', { href: `Orixas_svg/Mandalas/${slug}.svg`, x: ox - orixaSize, y: oy - orixaSize, width: orixaSize * 2, height: orixaSize * 2, 'clip-path': `url(#${clipId})` }));
+
+                    const label = svgEl('text', { x: ox, y: oy + orixaSize + 16, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': "'Playfair Display', serif", 'font-size': '14', 'font-weight': '700', fill: '#e8e8f0', 'letter-spacing': '0.5' });
+                    label.textContent = oName.toUpperCase();
+                    g.appendChild(label);
+                    svg.appendChild(g);
+                });
+
+                // Trono circle
+                const tG = svgEl('g', { class: 'trono-group', style: 'cursor:pointer' });
+                tG.addEventListener('click', () => openTronoPanel(trono));
+
+                // Clip path circular para a mandala do trono
+                const tClipId = `clip-trono-${i}`;
+                const tClip = svgEl('clipPath', { id: tClipId });
+                tClip.appendChild(svgEl('circle', { cx: tx, cy: ty, r: tronoSize }));
+                defs.appendChild(tClip);
+
+                tG.appendChild(svgEl('circle', { cx: tx, cy: ty, r: tronoSize + 3, fill: 'none', stroke: trono.color, 'stroke-width': '1', opacity: '0.4' }));
+                tG.appendChild(svgEl('circle', { cx: tx, cy: ty, r: tronoSize, fill: trono.color, 'fill-opacity': '0.35', stroke: trono.color, 'stroke-width': '2', class: 'trono-circle-bg' }));
+
+                // Mandala SVG do trono
+                const tSlug = generateSlug(trono.name);
+                tG.appendChild(svgEl('image', { href: `Orixas_svg/Mandalas/${tSlug}.svg`, x: tx - tronoSize, y: ty - tronoSize, width: tronoSize * 2, height: tronoSize * 2, 'clip-path': `url(#${tClipId})` }));
+
+                const tLabel = svgEl('text', { x: tx, y: ty + tronoSize + 16, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-family': "'Playfair Display', serif", 'font-size': '14', 'font-weight': '700', fill: '#e8e8f0', 'letter-spacing': '0.5' });
+                tLabel.textContent = trono.name.toUpperCase();
+                tG.appendChild(tLabel);
+                svg.appendChild(tG);
+            });
+        }
+
+        function openTronoPanel(trono) {
+            const title = document.getElementById('detailTronoTitle');
+            const subtitle = document.getElementById('detailTronoSubtitle');
+            const body = document.getElementById('detailBody');
+            const connector = (trono.name === 'Amor' || trono.name === 'Conhecimento') ? 'do' : 'da';
+            title.innerText = `Trono ${connector} ${trono.name}`;
+            title.style.color = trono.color;
+            subtitle.innerText = `${trono.desc} • ${trono.orixas.length} Orixás`;
+            body.innerHTML = '';
+
+            const tSlug = generateSlug(trono.name);
+            const tronoCard = document.createElement('div');
+            tronoCard.className = 'orixa-detail-card';
+            tronoCard.style.marginBottom = '1.25rem';
+            tronoCard.innerHTML = `
+                <div style="display:flex;justify-content:center;padding:1.25rem 1.25rem 0.5rem;">
+                    <div class="orixa-detail-icon" style="width:160px;height:160px;border-radius:50%;background:${trono.color}20;border:3px solid ${trono.color}60;cursor:pointer;">
+                        <img src="Orixas_svg/Mandalas/${tSlug}.svg" alt="Mandala ${connector} ${trono.name}" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))" onerror="this.parentElement.innerHTML='<span style=\\'font-size:3rem;\\'>✦</span>'"/>
+                    </div>
+                </div>
+                <div style="text-align:center;padding:0 1.25rem 1rem;">
+                    <div class="orixa-detail-name" style="color:${trono.color};font-size:1.4rem;">Mandala ${connector} ${trono.name}</div>
+                    <div class="orixa-detail-role">Trono Radiante</div>
+                </div>`;
+
+            tronoCard.querySelector('.orixa-detail-icon').addEventListener('click', () => openMandalaModal(`Orixas_svg/Mandalas/${tSlug}.svg`, `Mandala ${connector} ${trono.name}`, trono.color));
+
+            body.appendChild(tronoCard);
+
+            trono.orixas.forEach(name => renderOrixaCard(body, name, findOrixaData(name), ORIXA_COLORS[name] || '#94a3b8'));
+            showPanel();
+        }
+
+        function openOrixaPanel(orixaName, trono) {
+            const data = findOrixaData(orixaName);
+            const color = ORIXA_COLORS[orixaName] || '#94a3b8';
+            const title = document.getElementById('detailTronoTitle');
+            const subtitle = document.getElementById('detailTronoSubtitle');
+            const body = document.getElementById('detailBody');
+
+            let tronoText = '';
+            if (trono) {
+                const connector = (trono.name === 'Amor' || trono.name === 'Conhecimento') ? 'do' : 'da';
+                tronoText = `Trono ${connector} ${trono.name} • ${trono.desc}`;
+            }
+
+            title.innerText = orixaName;
+            title.style.color = color;
+            subtitle.innerText = tronoText;
+            body.innerHTML = '';
+            renderOrixaCard(body, orixaName, data, color);
+            showPanel();
+        }
+
+        function renderOrixaCard(container, name, data, color) {
+            const slug = generateSlug(name);
+            const role = data ? (getFieldValue(data, 'passivo/ativo') || 'Orixá') : 'Orixá';
+            const fields = ['cor', 'elemento', 'saudação', 'símbolo', 'fator', 'campo de força', 'passivo/ativo', 'sentido da vida', 'dia da semana', 'universal'];
+            let fieldsHTML = '';
+            if (data) {
+                fields.forEach(f => {
+                    const val = getFieldValue(data, f);
+                    if (val) {
+                        fieldsHTML += `<div class="orixa-detail-row"><span class="orixa-detail-label">${findHeader(f)}</span><span class="orixa-detail-value">${val}</span></div>`;
+                    }
+                });
+            } else {
+                fieldsHTML = `<p style="color:var(--text-muted);font-size:0.8rem;">Dados não encontrados na planilha.</p>`;
+            }
+            const pdfText = ORIXA_PDF_TEXTS[name] || '';
+            let pdfHTML = '';
+            if (pdfText) {
+                const idExt = slug + '-text';
+                pdfHTML = `
+                <div style="margin: 0 1.25rem 1rem 1.25rem; padding: 1rem; background: rgba(255,255,255,0.03); border-left: 3px solid ${color}; border-radius: 0 4px 4px 0;">
+                    <div id="${idExt}-box" style="position: relative; max-height: 80px; overflow: hidden; transition: max-height 0.4s ease;">
+                        <p style="font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); margin: 0; text-align: justify; font-style: italic;">"${pdfText}"</p>
+                        <div id="${idExt}-fade" style="position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, #1e293b); transition: opacity 0.4s ease;"></div>
+                    </div>
+                    <button id="${idExt}-btn" onclick="togglePdfText('${idExt}')" style="display: block; margin: 0.5rem auto 0; background: none; border: none; color: ${color}; cursor: pointer; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; font-family: inherit;">Ler mais ▼</button>
+                </div>`;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'orixa-detail-card';
+            card.innerHTML = `
+                <div style="display:flex;justify-content:center;padding:1.25rem 1.25rem 0.5rem;">
+                    <div class="orixa-detail-icon" style="width:160px;height:160px;border-radius:50%;background:${color}20;border:3px solid ${color}60;" data-detail-slug="${slug}" data-detail-name="${name}"></div>
+                </div>
+                <div style="text-align:center;padding:0 1.25rem 0.75rem;">
+                    <div class="orixa-detail-name" style="color:${color};font-size:1.4rem;">${name}</div>
+                    <div class="orixa-detail-role">${role}</div>
+                </div>
+                ${pdfHTML}
+                <div class="orixa-detail-body">${fieldsHTML}</div>`;
+            container.appendChild(card);
+            const iconC = card.querySelector('.orixa-detail-icon');
+            const img = new Image();
+            img.src = `Orixas_svg/Mandalas/${slug}.svg`;
+            img.alt = name;
+            img.style.cssText = 'width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))';
+            img.onload = () => iconC.appendChild(img);
+            img.onerror = () => { iconC.innerHTML = `<span style="font-size:3rem;">✦</span>`; };
+            // Clique para abrir modal fullscreen
+            iconC.style.cursor = 'pointer';
+            iconC.addEventListener('click', () => openMandalaModal(`Orixas_svg/Mandalas/${slug}.svg`, name, color));
+        }
+
+        function openMandalaModal(src, name, color) {
+            const modal = document.getElementById('mandalaModal');
+            const modalImg = document.getElementById('mandalaModalImg');
+            const modalName = document.getElementById('mandalaModalName');
+            modalImg.src = src;
+            modalImg.alt = name;
+            modalName.textContent = name;
+            modalName.style.color = color || '#e8e8f0';
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMandalaModal() {
+            document.getElementById('mandalaModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function showPanel() {
+            document.getElementById('detailPanel').classList.add('open');
+            document.getElementById('detailOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetailPanel() {
+            document.getElementById('detailPanel').classList.remove('open');
+            document.getElementById('detailOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function togglePdfText(id) {
+            const box = document.getElementById(id + '-box');
+            const fade = document.getElementById(id + '-fade');
+            const btn = document.getElementById(id + '-btn');
+
+            if (box.style.maxHeight === '80px') {
+                box.style.maxHeight = box.scrollHeight + 'px';
+                fade.style.opacity = '0';
+                btn.innerHTML = 'Ler menos ▲';
+            } else {
+                box.style.maxHeight = '80px';
+                fade.style.opacity = '1';
+                btn.innerHTML = 'Ler mais ▼';
+            }
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMandalaModal(); closeDetailPanel(); } });
+    </script>
+    <footer>
+        <div class="container"
+            style="text-align: center; padding: 1.5rem; color: var(--text-muted); font-size: 0.7rem;">
+            <p style="margin-bottom: 0.5rem;"><a href="index.html" style="color: var(--gold); text-decoration: none;">☀
+                    Guia dos Orixás</a></p>
+            <p>&copy; 2026 Guia dos Orixás. Desenvolvido para fins educativos. Edmundo Seffair eseffair@gmail.com</p>
+        </div>
+    </footer>
+</body>
+
+</html>

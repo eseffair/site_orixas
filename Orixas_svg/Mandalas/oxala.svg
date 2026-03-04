@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="256"
+   height="256"
+   viewBox="0 0 67.733332 67.733333"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (ebf0e94, 2025-05-08)"
+   sodipodi:docname="oxala.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.0192238"
+     inkscape:cx="204.07687"
+     inkscape:cy="162.37847"
+     inkscape:window-width="1920"
+     inkscape:window-height="1020"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g404" />
+  <defs
+     id="defs1">
+    <radialGradient
+       fx="0"
+       fy="0"
+       cx="0"
+       cy="0"
+       r="0.70999998"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(125.92478,0,0,-125.92478,469.71812,611.2831)"
+       spreadMethod="pad"
+       id="radialGradient156">
+      <stop
+         style="stop-opacity:1;stop-color:#ffffff"
+         offset="0"
+         id="stop155" />
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="1"
+         id="stop156" />
+    </radialGradient>
+    <radialGradient
+       fx="0"
+       fy="0"
+       cx="0"
+       cy="0"
+       r="0.57999998"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(94.44387,0,0,94.44387,504.2035,1666.5633)"
+       spreadMethod="pad"
+       id="radialGradient309">
+      <stop
+         style="stop-opacity:1;stop-color:#e7e8e9"
+         offset="0"
+         id="stop308" />
+      <stop
+         style="stop-opacity:1;stop-color:#ffffff"
+         offset="1"
+         id="stop309" />
+    </radialGradient>
+  </defs>
+  <g
+     inkscape:label="Camada 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="g404"
+       transform="matrix(0.53279921,0,0,0.53279921,-216.39899,-291.82427)">
+      <g
+         id="g405"
+         transform="matrix(0.97350422,0,0,0.97350422,-184.74044,14.951824)">
+        <path
+           d="m 504.2035,1713.7854 c 26.0802,0 47.2218,-21.1419 47.2218,-47.2221 0,-26.0799 -21.1416,-47.2218 -47.2218,-47.2218 -26.0801,0 -47.2218,21.1419 -47.2218,47.2218 0,26.0802 21.1417,47.2221 47.2218,47.2221"
+           transform="matrix(1.3333333,0,0,-1.3333333,0,2834.6457)"
+           style="fill:url(#radialGradient309);fill-rule:evenodd;stroke:none"
+           opacity="1"
+           id="path309" />
+        <path
+           id="path310"
+           d="m 504.2035,1713.7854 c 26.0802,0 47.2218,-21.1419 47.2218,-47.2221 0,-26.0799 -21.1416,-47.2218 -47.2218,-47.2218 -26.0801,0 -47.2218,21.1419 -47.2218,47.2218 0,26.0802 21.1417,47.2221 47.2218,47.2221 z"
+           style="fill:none;stroke:#939598;stroke-width:0.5669;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.9256;stroke-dasharray:none;stroke-opacity:1"
+           transform="matrix(1.3333333,0,0,-1.3333333,0,2834.6457)" />
+        <path
+           id="path311"
+           d="m 503.8095,1704.0373 c 10.2937,0 19.6129,-4.1723 26.3588,-10.9182 6.7459,-6.7456 10.9182,-16.0651 10.9182,-26.3588 0,-10.2937 -4.1723,-19.6129 -10.9182,-26.3588 -6.7459,-6.7459 -16.0651,-10.9182 -26.3588,-10.9182 -10.2937,0 -19.6129,4.1723 -26.3588,10.9182 -6.7459,6.7459 -10.9182,16.0651 -10.9182,26.3588 0,10.2937 4.1723,19.6132 10.9182,26.3588 6.7459,6.7459 16.0651,10.9182 26.3588,10.9182 z m 25.0634,-12.2136 c -6.4143,6.4142 -15.2756,10.3816 -25.0634,10.3816 -9.7877,0 -18.6491,-3.9674 -25.0634,-10.3816 -6.4142,-6.4143 -10.3816,-15.2754 -10.3816,-25.0634 0,-9.7877 3.9674,-18.6491 10.3816,-25.0634 6.4143,-6.4142 15.2757,-10.3813 25.0634,-10.3813 9.7878,0 18.6491,3.9671 25.0634,10.3813 6.4142,6.4143 10.3816,15.2757 10.3816,25.0634 0,9.788 -3.9674,18.6491 -10.3816,25.0634"
+           style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           transform="matrix(1.3333333,0,0,-1.3333333,0,2834.6457)" />
+        <path
+           id="path312"
+           d="m 503.8095,1701.4842 10.2407,-31.5173 10.2405,-31.5176 -26.8101,19.4788 -26.8106,19.4789 h 33.1395 33.1396 l -26.8107,-19.4789 -26.8101,-19.4788 10.2405,31.5176 z"
+           style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:2.126;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:22.9256;stroke-dasharray:none;stroke-opacity:1"
+           transform="matrix(1.3333333,0,0,-1.3333333,0,2834.6457)" />
+      </g>
+    </g>
+  </g>
+</svg>
